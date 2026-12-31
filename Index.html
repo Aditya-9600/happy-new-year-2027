@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027! 🎉 Party Playground</title>
+
+  <!-- Playful Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS for responsive layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ============================================================
+       BRIGHT CANDY-PASTEL & RAINBOW THEME
+       ============================================================ */
+    :root {
+      --sunny: #ffd93d;
+      --sky: #4dc9ff;
+      --coral: #ff7b54;
+      --mint: #4ce0b3;
+      --lavender: #b983ff;
+      --pink: #ff6fb5;
+      --ink: #342b4d;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fff9db 0%, #e7f7ff 38%, #f3ecff 72%, #fff0f7 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Full-Screen Transparent Canvas for Confetti, Stars & Fireworks */
+    #party-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ============================================================
+       FLOATING PLAYFUL BACKGROUND DOODLES (Clouds, Stars, Planes)
+       ============================================================ */
+    .bg-doodles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-cloud {
+      position: absolute;
+      opacity: 0.6;
+      animation: driftCloud linear infinite;
+    }
+
+    @keyframes driftCloud {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(calc(100vw + 220px)); }
+    }
+
+    .bg-plane {
+      position: absolute;
+      opacity: 0.55;
+      animation: flyPlane linear infinite;
+    }
+
+    @keyframes flyPlane {
+      0% { transform: translate(-120px, 60px) rotate(12deg); }
+      50% { transform: translate(50vw, -30px) rotate(5deg); }
+      100% { transform: translate(calc(100vw + 140px), -90px) rotate(15deg); }
+    }
+
+    .twinkle-doodle {
+      position: absolute;
+      animation: twinklePop 3.2s ease-in-out infinite;
+    }
+
+    @keyframes twinklePop {
+      0%, 100% { transform: scale(0.75) rotate(-8deg); opacity: 0.4; }
+      50% { transform: scale(1.2) rotate(12deg); opacity: 0.95; }
+    }
+
+    /* ============================================================
+       INTERACTIVE XYLOPHONE HERO LETTERS
+       ============================================================ */
+    .xylo-letter {
+      display: inline-block;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-shadow: 0 5px 0 rgba(52, 43, 77, 0.12);
+    }
+
+    .xylo-letter:hover {
+      transform: translateY(-10px) scale(1.16) rotate(-4deg);
+    }
+
+    .xylo-letter.boing {
+      animation: letterBoing 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes letterBoing {
+      0% { transform: scale(1) translateY(0); }
+      35% { transform: scale(1.32) translateY(-18px) rotate(-6deg); }
+      70% { transform: scale(0.92) translateY(3px) rotate(4deg); }
+      100% { transform: scale(1) translateY(0) rotate(0deg); }
+    }
+
+    /* ============================================================
+       BOUNCY CANDY BUTTONS & CARDS
+       ============================================================ */
+    .party-btn {
+      background: linear-gradient(135deg, #ff7b54 0%, #ffd93d 50%, #4dc9ff 100%);
+      background-size: 160% auto;
+      box-shadow: 0 10px 24px rgba(255, 123, 84, 0.35), inset 0 3px 6px rgba(255, 255, 255, 0.65);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-position 0.4s ease, box-shadow 0.2s ease;
+    }
+
+    .party-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      background-position: right center;
+      box-shadow: 0 14px 30px rgba(77, 201, 255, 0.42), inset 0 3px 8px rgba(255, 255, 255, 0.75);
+    }
+
+    .party-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .surprise-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 4px solid #ffffff;
+      box-shadow: 0 16px 36px rgba(105, 92, 168, 0.14);
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .surprise-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffdf0, #eef9ff);
+    }
+
+    /* Scrapbook Polaroid Frame */
+    .polaroid-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      opacity: 0;
+      transform: scale(0.6) rotate(-7deg);
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .polaroid-wrap.revealed {
+      opacity: 1;
+      transform: scale(1) rotate(var(--tilt, -1.5deg));
+      pointer-events: auto;
+    }
+
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 10px 10px 15px 10px;
+      border-radius: 16px;
+      box-shadow: 0 12px 26px rgba(52, 43, 77, 0.16);
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      position: relative;
+      border: 2px dashed #e2d9ff;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .polaroid-frame:hover {
+      transform: scale(1.03) rotate(0deg);
+    }
+
+    .polaroid-img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #f5f2ff;
+    }
+
+    /* ============================================================
+       SURPRISE 1: GIANT BOUNCING GIFT BOX
+       ============================================================ */
+    .gift-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #fff7d6 0%, #ffe0ec 100%);
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 0.45s ease;
+    }
+
+    .gift-bounce {
+      animation: giftBounce 2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes giftBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-4deg); }
+      50% { transform: translateY(0) rotate(4deg); }
+      75% { transform: translateY(-5px) rotate(-2deg); }
+    }
+
+    .gift-shake {
+      animation: giftShake 0.42s ease-in-out !important;
+    }
+
+    @keyframes giftShake {
+      0%, 100% { transform: translateX(0) rotate(0); }
+      20% { transform: translateX(-11px) rotate(-10deg); }
+      40% { transform: translateX(11px) rotate(10deg); }
+      60% { transform: translateX(-8px) rotate(-8deg); }
+      80% { transform: translateX(8px) rotate(8deg); }
+    }
+
+    .gift-lid-pop {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+      transform: translateY(-170px) rotate(32deg) scale(1.12);
+      opacity: 0;
+    }
+
+    /* ============================================================
+       SURPRISE 2: POP THE 5 PARTY BALLOONS
+       ============================================================ */
+    .balloons-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #dcf5ff 0%, #fff7e6 100%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s ease;
+    }
+
+    .balloon-btn {
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      animation: balloonBob 2.6s ease-in-out infinite;
+    }
+
+    .balloon-btn:hover {
+      transform: scale(1.16) translateY(-6px);
+    }
+
+    .balloon-btn.popped {
+      transform: scale(1.65);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes balloonBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+
+    /* ============================================================
+       SURPRISE 3: PART THE SMILING FLUFFY CLOUDS + RAINBOW
+       ============================================================ */
+    .clouds-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #aee4ff 0%, #e4f7ff 65%, #fff9e6 100%);
+      z-index: 10;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.75s ease 0.45s;
+    }
+
+    .rainbow-arch {
+      position: absolute;
+      top: 10%;
+      width: 92%;
+      opacity: 0;
+      transform: scale(0.75) translateY(20px);
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .clouds-overlay.parted .rainbow-arch {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .cloud-left, .cloud-right {
+      position: absolute;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    .clouds-overlay.parted .cloud-left {
+      transform: translateX(-135%) scale(1.1);
+      opacity: 0;
+    }
+
+    .clouds-overlay.parted .cloud-right {
+      transform: translateX(135%) scale(1.1);
+      opacity: 0;
+    }
+
+    .clouds-overlay.parted {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       SURPRISE 4: WHACK THE GOOFY STAR PIÑATA (3 CLICKS)
+       ============================================================ */
+    .pinata-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #fff8d6 0%, #e9f9ff 100%);
+      z-index: 10;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.45s ease;
+    }
+
+    .pinata-string {
+      width: 3px;
+      height: 40px;
+      background: repeating-linear-gradient(180deg, #ff7b54 0 6px, #ffd93d 6px 12px);
+      margin-bottom: -8px;
+    }
+
+    .pinata-body {
+      transform-origin: top center;
+      animation: pinataSwing 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pinataSwing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .pinata-bonk {
+      animation: pinataBonk 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    @keyframes pinataBonk {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-22deg) scale(1.15); }
+      55% { transform: rotate(18deg) scale(0.92); }
+      80% { transform: rotate(-10deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* ============================================================
+       FRIENDLY GOLD-STAR-SEALED ENVELOPE & SCRAPBOOK LETTER
+       ============================================================ */
+    .envelope-wrap {
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      max-width: 450px;
+      height: 265px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #4dc9ff, #7ad8ff);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(77, 201, 255, 0.32);
+      border: 4px solid #ffffff;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-6px) scale(1.02);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(180deg, #ffd93d, #ffe570);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 4;
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(0deg, #38b6ff, #66d2ff);
+      clip-path: polygon(0 100%, 0 18%, 50% 62%, 100% 18%, 100% 100%);
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      z-index: 3;
+    }
+
+    .gold-star-seal {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 74px;
+      height: 74px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #fff3a1, #ffb703);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(255, 183, 3, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      animation: starSealPulse 2s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-open .gold-star-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.6) rotate(40deg);
+    }
+
+    @keyframes starSealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(-4deg); }
+      50% { transform: translate(-50%, -50%) scale(1.1) rotate(4deg); }
+    }
+
+    .letter-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-22px) scale(0.95);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-drawer.shown {
+      max-height: 2400px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .scrapbook-paper {
+      background-color: #fffef8;
+      background-image:
+        radial-gradient(#c7e9ff 1.6px, transparent 1.6px),
+        linear-gradient(180deg, rgba(255, 250, 224, 0.6) 0%, rgba(255, 255, 255, 0.92) 100%);
+      background-size: 24px 24px, 100% 100%;
+    }
+
+    /* Fortune Pop Animation */
+    .fortune-pop {
+      animation: fortunePopIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes fortunePopIn {
+      0% { transform: scale(0.75) rotate(-3deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    /* Page Transition Animation */
+    .page-fade {
+      animation: pageFadeIn 0.5s ease;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-yellow-200 selection:text-indigo-900">
+
+  <!-- Full-Screen Transparent Canvas for Confetti, Stars, Candy & Fireworks -->
+  <canvas id="party-canvas"></canvas>
+
+  <!-- Playful Floating Background Doodles (Clouds, Stars, Paper Planes) -->
+  <div class="bg-doodles" id="bg-doodles" aria-hidden="true"></div>
+
+  <!-- Top-Right Sound On/Off Toggle -->
+  <div class="fixed top-4 right-4 z-50">
+    <button id="sound-toggle"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/92 backdrop-blur-md border-2 border-sky-300 shadow-lg hover:scale-105 active:scale-95 transition text-sm font-extrabold text-indigo-700"
+      aria-label="Toggle Sound Effects">
+      <span id="sound-icon" class="text-lg">🔊</span>
+      <span id="sound-label">Sound: ON</span>
+    </button>
+  </div>
+
+  <!-- ============================================================
+       PAGE 1: BOUNCY HERO BANNER WITH XYLOPHONE LETTERS
+       ============================================================ -->
+  <div id="page1">
+    <header class="relative z-10 min-h-[86vh] flex flex-col items-center justify-center text-center px-5 pt-20 pb-10">
+      <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/90 border-2 border-amber-300 shadow-md mb-6">
+        <span class="text-xl">🚀</span>
+        <span class="font-fredoka font-semibold text-indigo-700 text-sm sm:text-base tracking-wide">
+          Welcome to the 2027!
+        </span>
+        <span class="text-xl">🎉</span>
+      </div>
+
+      <!-- Interactive Xylophone Headline (Populated by JS) -->
+      <h1 id="xylo-headline"
+        class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-tight mb-3 tracking-wide"
+        aria-label="HAPPY NEW YEAR 2027!">
+      </h1>
+      <p class="text-xs sm:text-sm font-extrabold text-sky-600 bg-white/80 px-4 py-1 rounded-full mb-5 shadow-sm">
+        🎹 Psst! Tap or hover the letters above to play the xylophone!
+      </p>
+
+      <p id="hero-subtitle"
+        class="max-w-xl text-base sm:text-xl text-indigo-900/85 font-bold leading-relaxed mb-8 bg-white/75 backdrop-blur-sm px-6 py-4 rounded-3xl border-2 border-white shadow-sm">
+      </p>
+
+      <!-- Big Bouncy Confetti & Fireworks Button -->
+      <button id="hero-party-btn"
+        class="party-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full text-indigo-950 font-fredoka font-bold text-xl sm:text-2xl border-4 border-white flex items-center gap-3 mb-7">
+        <span>🎉 Pop Confetti &amp; Fireworks!</span>
+      </button>
+
+      <!-- Progress Tracker for the 4 Photo Surprises -->
+      <div class="inline-flex items-center gap-3 px-6 py-2.5 rounded-full bg-white/90 border-2 border-purple-200 shadow-md">
+        <span class="font-fredoka font-bold text-indigo-800 text-base sm:text-lg">
+          Surprises Unlocked: <span id="unlocked-count" class="text-coral-600 text-orange-500">0</span> / 4 ⭐
+        </span>
+        <span id="unlocked-stars" class="text-lg tracking-widest">☆☆☆☆</span>
+      </div>
+    </header>
+  </div>
+
+  <!-- ============================================================
+       PAGE 2: 4 UNIQUE HIDDEN-PHOTO SURPRISES + FORTUNE POPPER
+       ============================================================ -->
+  <div id="page2" style="display: none;">
+    <main id="surprises-section" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-10">
+      <div class="text-center mb-10">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-fredoka font-semibold text-sm mb-3 border border-emerald-200">
+          🎮 Interactive Photo Playground
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-indigo-900 mb-3">
+          4 Hidden Surprises To Unlock! 🎁🎈☁️⭐
+        </h2>
+        <p class="text-indigo-800/80 font-bold text-base sm:text-lg max-w-2xl mx-auto">
+          Pop, unwrap, part the clouds, and whack the piñata to find your photos — then <strong>tap any photo</strong> for a bonus Party Popper blast! 🎊
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+
+        <!-- ========================================================
+             SURPRISE 1: GIANT BOUNCING GIFT BOX
+             ======================================================== -->
+        <article class="surprise-card rounded-[2rem] p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3.5 py-1 rounded-full bg-orange-100 text-orange-700 font-fredoka font-semibold text-sm">
+              Surprise #1 🎁
+            </span>
+            <span id="status-1" class="text-xs font-extrabold text-orange-600 bg-orange-50 px-3 py-1 rounded-full">
+              Tap to unwrap!
+            </span>
+          </div>
+
+          <div class="photo-stage">
+            <div class="polaroid-wrap" id="polaroid-1" style="--tilt: -1.6deg;">
+              <div class="polaroid-frame" title="Tap for Party Popper blast!">
+                <img id="photo-img-0" class="polaroid-img" alt="Sister Photo 1" />
+                <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                  <p id="photo-cap-0" class="font-fredoka font-semibold text-indigo-900 text-sm sm:text-base truncate"></p>
+                  <span id="photo-badge-0" class="text-xl shrink-0"></span>
+                </div>
+                <span class="absolute top-4 right-4 bg-white/92 text-orange-600 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm border border-orange-200">
+                  Tap photo to pop! 🎉
+                </span>
+              </div>
+            </div>
+
+            <div class="gift-overlay" id="gift-overlay">
+              <div id="gift-box" class="gift-bounce flex flex-col items-center">
+                <!-- Gift Lid & Ribbon -->
+                <svg id="gift-lid" width="166" height="66" viewBox="0 0 166 66" fill="none">
+                  <path d="M83 28 C62 2, 34 8, 45 28 C54 40, 76 32, 83 28Z" fill="#FFD93D" stroke="#FF7B54" stroke-width="3.5"/>
+                  <path d="M83 28 C104 2, 132 8, 121 28 C112 40, 90 32, 83 28Z" fill="#FFD93D" stroke="#FF7B54" stroke-width="3.5"/>
+                  <circle cx="83" cy="28" r="9.5" fill="#FF7B54"/>
+                  <rect x="10" y="30" width="146" height="32" rx="11" fill="#4DC9FF" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <rect x="70" y="30" width="26" height="32" fill="#FFD93D"/>
+                </svg>
+                <!-- Gift Box Base -->
+                <svg width="148" height="110" viewBox="0 0 148 110" fill="none" class="-mt-1">
+                  <rect x="6" y="2" width="136" height="102" rx="16" fill="#38B6FF" stroke="#FFFFFF" stroke-width="3.5"/>
+                  <rect x="61" y="2" width="26" height="102" fill="#FFD93D"/>
+                  <circle cx="32" cy="30" r="8" fill="#A5E3FF"/>
+                  <circle cx="116" cy="34" r="7" fill="#A5E3FF"/>
+                  <circle cx="30" cy="76" r="9" fill="#A5E3FF"/>
+                  <circle cx="114" cy="78" r="8" fill="#A5E3FF"/>
+                </svg>
+              </div>
+              <p class="mt-4 font-fredoka font-bold text-indigo-800 text-lg sm:text-xl bg-white/90 px-4 py-1.5 rounded-full shadow-sm">
+                Unwrap the Giant Gift Box! 🎁
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             SURPRISE 2: POP THE 5 PARTY BALLOONS
+             ======================================================== -->
+        <article class="surprise-card rounded-[2rem] p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 font-fredoka font-semibold text-sm">
+              Surprise #2 🎈
+            </span>
+            <span id="status-2" class="text-xs font-extrabold text-sky-600 bg-sky-50 px-3 py-1 rounded-full">
+              5 balloons left!
+            </span>
+          </div>
+
+          <div class="photo-stage">
+            <div class="polaroid-wrap" id="polaroid-2" style="--tilt: 1.5deg;">
+              <div class="polaroid-frame" title="Tap for Party Popper blast!">
+                <img id="photo-img-1" class="polaroid-img" alt="Sister Photo 2" />
+                <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                  <p id="photo-cap-1" class="font-fredoka font-semibold text-indigo-900 text-sm sm:text-base truncate"></p>
+                  <span id="photo-badge-1" class="text-xl shrink-0"></span>
+                </div>
+                <span class="absolute top-4 right-4 bg-white/92 text-sky-600 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm border border-sky-200">
+                  Tap photo to pop! 🎉
+                </span>
+              </div>
+            </div>
+
+            <div class="balloons-overlay p-3" id="balloons-overlay">
+              <!-- Top Row: 3 Balloons -->
+              <div class="flex items-center justify-center gap-2 sm:gap-4">
+                <button class="balloon-btn focus:outline-none" style="animation-delay: 0s;" aria-label="Pop Coral Balloon">
+                  <svg width="72" height="104" viewBox="0 0 86 126" fill="none">
+                    <ellipse cx="43" cy="46" rx="35" ry="41" fill="#FF7B54" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="30" rx="8" ry="14" transform="rotate(-22 30 30)" fill="#FFC4B0" opacity="0.75"/>
+                    <polygon points="37,87 49,87 43,95" fill="#FF7B54"/>
+                    <path d="M43 95 Q36 108 45 123" stroke="#9B89B3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <text x="43" y="53" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="14">POP!</text>
+                  </svg>
+                </button>
+                <button class="balloon-btn focus:outline-none -mt-5" style="animation-delay: 0.35s;" aria-label="Pop Yellow Balloon">
+                  <svg width="72" height="104" viewBox="0 0 86 126" fill="none">
+                    <ellipse cx="43" cy="46" rx="35" ry="41" fill="#FFD93D" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="30" rx="8" ry="14" transform="rotate(-22 30 30)" fill="#FFF5C0" opacity="0.85"/>
+                    <polygon points="37,87 49,87 43,95" fill="#FFD93D"/>
+                    <path d="M43 95 Q50 108 41 123" stroke="#9B89B3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <text x="43" y="53" text-anchor="middle" fill="#7A4F00" font-family="Fredoka" font-weight="700" font-size="14">POP!</text>
+                  </svg>
+                </button>
+                <button class="balloon-btn focus:outline-none" style="animation-delay: 0.7s;" aria-label="Pop Sky Balloon">
+                  <svg width="72" height="104" viewBox="0 0 86 126" fill="none">
+                    <ellipse cx="43" cy="46" rx="35" ry="41" fill="#4DC9FF" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="30" rx="8" ry="14" transform="rotate(-22 30 30)" fill="#C9EEFF" opacity="0.8"/>
+                    <polygon points="37,87 49,87 43,95" fill="#4DC9FF"/>
+                    <path d="M43 95 Q36 108 45 123" stroke="#9B89B3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <text x="43" y="53" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="14">POP!</text>
+                  </svg>
+                </button>
+              </div>
+              <!-- Bottom Row: 2 Balloons -->
+              <div class="flex items-center justify-center gap-6 -mt-5 mb-2">
+                <button class="balloon-btn focus:outline-none" style="animation-delay: 0.2s;" aria-label="Pop Mint Balloon">
+                  <svg width="72" height="104" viewBox="0 0 86 126" fill="none">
+                    <ellipse cx="43" cy="46" rx="35" ry="41" fill="#4CE0B3" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="30" rx="8" ry="14" transform="rotate(-22 30 30)" fill="#C2FFEE" opacity="0.8"/>
+                    <polygon points="37,87 49,87 43,95" fill="#4CE0B3"/>
+                    <path d="M43 95 Q50 108 41 123" stroke="#9B89B3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <text x="43" y="53" text-anchor="middle" fill="#0E5A44" font-family="Fredoka" font-weight="700" font-size="14">POP!</text>
+                  </svg>
+                </button>
+                <button class="balloon-btn focus:outline-none" style="animation-delay: 0.55s;" aria-label="Pop Lavender Balloon">
+                  <svg width="72" height="104" viewBox="0 0 86 126" fill="none">
+                    <ellipse cx="43" cy="46" rx="35" ry="41" fill="#B983FF" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <ellipse cx="30" cy="30" rx="8" ry="14" transform="rotate(-22 30 30)" fill="#E6D2FF" opacity="0.8"/>
+                    <polygon points="37,87 49,87 43,95" fill="#B983FF"/>
+                    <path d="M43 95 Q36 108 45 123" stroke="#9B89B3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <text x="43" y="53" text-anchor="middle" fill="#FFF" font-family="Fredoka" font-weight="700" font-size="14">POP!</text>
+                  </svg>
+                </button>
+              </div>
+              <p class="font-fredoka font-bold text-sky-700 text-base sm:text-lg bg-white/90 px-4 py-1.5 rounded-full shadow-sm">
+                Pop All 5 Party Balloons! 🎈
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             SURPRISE 3: PART THE SMILING FLUFFY CLOUDS + RAINBOW
+             ======================================================== -->
+        <article class="surprise-card rounded-[2rem] p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3.5 py-1 rounded-full bg-purple-100 text-purple-700 font-fredoka font-semibold text-sm">
+              Surprise #3 ☁️🌈
+            </span>
+            <span id="status-3" class="text-xs font-extrabold text-purple-600 bg-purple-50 px-3 py-1 rounded-full">
+              Tap to part clouds!
+            </span>
+          </div>
+
+          <div class="photo-stage">
+            <div class="polaroid-wrap" id="polaroid-3" style="--tilt: -1.4deg;">
+              <div class="polaroid-frame" title="Tap for Party Popper blast!">
+                <img id="photo-img-2" class="polaroid-img" alt="Sister Photo 3" />
+                <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                  <p id="photo-cap-2" class="font-fredoka font-semibold text-indigo-900 text-sm sm:text-base truncate"></p>
+                  <span id="photo-badge-2" class="text-xl shrink-0"></span>
+                </div>
+                <span class="absolute top-4 right-4 bg-white/92 text-purple-600 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm border border-purple-200">
+                  Tap photo to pop! 🎉
+                </span>
+              </div>
+            </div>
+
+            <div class="clouds-overlay" id="clouds-overlay">
+              <!-- Hidden Rainbow Arch that appears as clouds part -->
+              <svg class="rainbow-arch" viewBox="0 0 320 170" fill="none">
+                <path d="M20 160 A140 140 0 0 1 300 160" stroke="#FF6FB5" stroke-width="18" stroke-linecap="round"/>
+                <path d="M38 160 A122 122 0 0 1 282 160" stroke="#FF9F43" stroke-width="18" stroke-linecap="round"/>
+                <path d="M56 160 A104 104 0 0 1 264 160" stroke="#FFD93D" stroke-width="18" stroke-linecap="round"/>
+                <path d="M74 160 A86 86 0 0 1 246 160" stroke="#4CE0B3" stroke-width="18" stroke-linecap="round"/>
+                <path d="M92 160 A68 68 0 0 1 228 160" stroke="#4DC9FF" stroke-width="18" stroke-linecap="round"/>
+                <path d="M110 160 A50 50 0 0 1 210 160" stroke="#B983FF" stroke-width="18" stroke-linecap="round"/>
+              </svg>
+
+              <span class="absolute top-6 left-9 text-2xl animate-pulse">✨</span>
+              <span class="absolute top-10 right-10 text-3xl animate-bounce">🌟</span>
+
+              <!-- Left Smiling Cloud -->
+              <svg class="cloud-left left-[-8%] top-[24%] w-[68%]" viewBox="0 0 220 130" fill="none">
+                <path d="M40 110 H180 C200 110 212 96 212 80 C212 65 200 54 185 52 C180 26 156 10 128 14 C108 16 92 28 86 44 C78 38 66 36 55 40 C36 46 26 64 30 82 C16 86 14 110 40 110Z" fill="#FFFFFF" stroke="#B8E1FF" stroke-width="4"/>
+                <circle cx="105" cy="70" r="4.5" fill="#342B4D"/>
+                <circle cx="143" cy="70" r="4.5" fill="#342B4D"/>
+                <circle cx="96" cy="78" r="5.5" fill="#FFB3D1" opacity="0.7"/>
+                <circle cx="152" cy="78" r="5.5" fill="#FFB3D1" opacity="0.7"/>
+                <path d="M116 78 Q124 88 132 78" stroke="#342B4D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+
+              <!-- Right Smiling Cloud -->
+              <svg class="cloud-right right-[-8%] top-[34%] w-[68%]" viewBox="0 0 220 130" fill="none">
+                <path d="M40 110 H180 C200 110 212 96 212 80 C212 65 200 54 185 52 C180 26 156 10 128 14 C108 16 92 28 86 44 C78 38 66 36 55 40 C36 46 26 64 30 82 C16 86 14 110 40 110Z" fill="#FFFDF7" stroke="#D8C2FF" stroke-width="4"/>
+                <circle cx="95" cy="70" r="4.5" fill="#342B4D"/>
+                <circle cx="133" cy="70" r="4.5" fill="#342B4D"/>
+                <circle cx="86" cy="78" r="5.5" fill="#FFD97D" opacity="0.8"/>
+                <circle cx="142" cy="78" r="5.5" fill="#FFD97D" opacity="0.8"/>
+                <path d="M106 78 Q114 88 122 78" stroke="#342B4D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+
+              <p class="relative z-10 mt-36 font-fredoka font-bold text-purple-700 text-lg sm:text-xl bg-white/92 px-5 py-2 rounded-full shadow-md border border-purple-100">
+                Part the Smiling Clouds! ☁️🌈
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- ========================================================
+             SURPRISE 4: WHACK THE GOOFY STAR PIÑATA (3 CLICKS)
+             ======================================================== -->
+        <article class="surprise-card rounded-[2rem] p-5 sm:p-6 flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 font-fredoka font-semibold text-sm">
+              Surprise #4 ⭐🍬
+            </span>
+            <span id="status-4" class="text-xs font-extrabold text-amber-700 bg-amber-50 px-3 py-1 rounded-full">
+              Whack 3 times!
+            </span>
+          </div>
+
+          <div class="photo-stage">
+            <div class="polaroid-wrap" id="polaroid-4" style="--tilt: 1.7deg;">
+              <div class="polaroid-frame" title="Tap for Party Popper blast!">
+                <img id="photo-img-3" class="polaroid-img" alt="Sister Photo 4" />
+                <div class="pt-3 px-1 flex items-center justify-between gap-2">
+                  <p id="photo-cap-3" class="font-fredoka font-semibold text-indigo-900 text-sm sm:text-base truncate"></p>
+                  <span id="photo-badge-3" class="text-xl shrink-0"></span>
+                </div>
+                <span class="absolute top-4 right-4 bg-white/92 text-amber-700 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm border border-amber-200">
+                  Tap photo to pop! 🎉
+                </span>
+              </div>
+            </div>
+
+            <div class="pinata-overlay" id="pinata-overlay">
+              <div class="pinata-string"></div>
+              <div id="pinata-body" class="pinata-body">
+                <svg width="174" height="174" viewBox="0 0 180 180" fill="none">
+                  <!-- Colorful Piñata Star -->
+                  <path d="M90 12 L113 60 L166 67 L127 104 L137 156 L90 131 L43 156 L53 104 L14 67 L67 60 Z"
+                        fill="#FFD93D" stroke="#FF7B54" stroke-width="5" stroke-linejoin="round"/>
+                  <!-- Festive Stripes -->
+                  <path d="M58 64 H122" stroke="#4DC9FF" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+                  <path d="M48 118 H132" stroke="#FF6FB5" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+                  <!-- Goofy Eyes -->
+                  <circle cx="72" cy="84" r="9" fill="#FFFFFF" stroke="#342B4D" stroke-width="2.5"/>
+                  <circle cx="108" cy="84" r="9" fill="#FFFFFF" stroke="#342B4D" stroke-width="2.5"/>
+                  <circle cx="74" cy="83" r="4" fill="#342B4D"/>
+                  <circle cx="106" cy="85" r="4" fill="#342B4D"/>
+                  <!-- Goofy Grin -->
+                  <path d="M74 102 Q90 118 106 102" stroke="#342B4D" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <!-- Crack 1 (appears on tap 1) -->
+                  <path id="pinata-crack-1" d="M62 50 L74 68 L65 78" stroke="#342B4D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+                  <!-- Crack 2 (appears on tap 2) -->
+                  <path id="pinata-crack-2" d="M126 96 L112 108 L120 124 L106 132" stroke="#342B4D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+                </svg>
+              </div>
+              <p id="pinata-hint" class="mt-1 font-fredoka font-bold text-amber-800 text-lg sm:text-xl bg-white/92 px-4 py-1.5 rounded-full shadow-sm">
+                Whack the Goofy Star Piñata! (3 taps) 🍬
+              </p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- EXTRA FUN MINI-TOY: "2027 FUN FORTUNE & WISH POPPER" -->
+    <section class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-12">
+      <div class="bg-white/90 backdrop-blur-md rounded-[2.2rem] p-7 sm:p-10 border-4 border-white shadow-xl text-center relative overflow-hidden">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-yellow-100 text-amber-800 font-fredoka font-semibold text-sm mb-3 border border-amber-200">
+          🎰 Bonus Sibling Mini-Toy
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-indigo-900 mb-3">
+          2027 Fun Fortune &amp; Wish Popper! 🎊
+        </h2>
+        <p class="text-indigo-800/80 font-bold mb-6">
+          Tap the button to see what awesome, goofy things are coming your way in 2027!
+        </p>
+
+        <!-- Fortune Display Box -->
+        <div id="fortune-box"
+          class="min-h-[104px] flex items-center justify-center bg-gradient-to-r from-sky-50 via-yellow-50 to-purple-50 rounded-3xl border-3 border-dashed border-sky-300 px-5 py-6 mb-6">
+          <p id="fortune-text" class="font-fredoka font-bold text-xl sm:text-2xl text-indigo-800">
+            Tap the button below to pop your first 2027 prediction! ✨
+          </p>
+        </div>
+
+        <button id="fortune-btn"
+          class="party-btn px-7 sm:px-9 py-4 rounded-full text-indigo-950 font-fredoka font-bold text-lg sm:text-xl border-4 border-white inline-flex items-center gap-2.5">
+          <span>🎉 Pop a 2027 Fun Prediction!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Button to go to Page 3 (The Letter) -->
+    <div class="relative z-10 text-center pb-20 px-4">
+      <button onclick="showPage(3)"
+        class="party-btn px-8 sm:px-10 py-4 sm:py-5 rounded-full text-indigo-950 font-fredoka font-bold text-xl sm:text-2xl border-4 border-white inline-flex items-center gap-3">
+        <span>💌 Open Your New Year Letter →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PAGE 3: THE FRIENDLY NEW YEAR LETTER (GOLD STAR SEAL)
+       ============================================================ -->
+  <div id="page3" style="display: none;">
+    <section id="letter-section" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-20 pb-24">
+      <div class="text-center mb-9">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 font-fredoka font-semibold text-sm mb-3 border border-sky-200">
+          ✉️ Official Mail
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-bold text-indigo-900">
+          Your Friendly 2027 Note! ⭐
+        </h2>
+      </div>
+
+      <!-- Gold-Star-Sealed Envelope -->
+      <div class="envelope-wrap mb-8" id="envelope-trigger">
+        <div class="envelope-box" id="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="envelope-pocket"></div>
+
+          <!-- Shiny Gold Star Sticker Seal -->
+          <div class="gold-star-seal" aria-hidden="true">
+            <span class="text-4xl">⭐</span>
+          </div>
+
+          <div class="absolute bottom-5 inset-x-0 text-center z-10 px-4">
+            <span id="envelope-label" class="inline-block bg-white/95 text-indigo-800 font-fredoka font-bold text-sm sm:text-base px-5 py-2 rounded-full shadow-md">
+              Tap the Gold Star Sticker to Open! ⭐✉️
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revealed Scrapbook Letter -->
+      <div class="letter-drawer" id="letter-drawer">
+        <div class="scrapbook-paper rounded-[2.2rem] p-7 sm:p-12 border-4 border-sky-200 shadow-2xl relative overflow-hidden">
+          <!-- Playful Corner Doodles -->
+          <span class="absolute top-4 left-5 text-2xl sm:text-3xl">⭐</span>
+          <span class="absolute top-4 right-5 text-2xl sm:text-3xl">🎉</span>
+          <span class="absolute bottom-4 left-5 text-2xl sm:text-3xl">🌈</span>
+          <span class="absolute bottom-4 right-5 text-2xl sm:text-3xl">🚀</span>
+
+          <h3 id="letter-greeting" class="font-fredoka font-bold text-2xl sm:text-4xl text-indigo-800 mb-6 text-center"></h3>
+
+          <div id="letter-body" class="space-y-4 text-indigo-950/90 font-bold text-base sm:text-lg leading-relaxed max-w-2xl mx-auto"></div>
+
+          <div class="mt-8 pt-6 border-t-2 border-dashed border-sky-300 text-center">
+            <p id="letter-signoff" class="font-fredoka font-bold text-2xl sm:text-3xl text-orange-500 mb-6"></p>
+
+            <button id="celebrate-again-btn"
+              class="party-btn px-8 py-4 rounded-full text-indigo-950 font-fredoka font-bold text-lg sm:text-xl border-4 border-white inline-flex items-center gap-2">
+              <span>🎉 Celebrate Again! 🎆</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Back Button to Page 2 -->
+      <div class="text-center mt-10">
+        <button onclick="showPage(2)"
+          class="px-6 py-3 rounded-full bg-white/90 text-indigo-700 font-fredoka font-bold text-base border-2 border-sky-300 shadow-md hover:scale-105 transition">
+          ← Back to Photos
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT: CONFIG, WEB AUDIO SYNTH, CANVAS FIREWORKS & FUN
+       ============================================================ -->
+  <script>
+    /* ============================================================
+       PAGE SWITCHING HELPER
+       ============================================================ */
+    function showPage(pageNum) {
+      ["page1", "page2", "page3"].forEach((id, index) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (index + 1 === pageNum) {
+          el.style.display = "block";
+          el.classList.remove("page-fade");
+          void el.offsetWidth;
+          el.classList.add("page-fade");
+        } else {
+          el.style.display = "none";
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ============================================================
+       EASY-TO-EDIT CONFIG — CUSTOMIZE HER NAME, PHOTOS & LETTER!
+       ============================================================ */
+    function makePlayfulPlaceholder(num, c1, c2, emoji, subtitle) {
+      const svg = `
+        <svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'>
+          <defs>
+            <linearGradient id='pg${num}' x1='0%' y1='0%' x2='100%' y2='100%'>
+              <stop offset='0%' stop-color='${c1}'/>
+              <stop offset='100%' stop-color='${c2}'/>
+            </linearGradient>
+          </defs>
+          <rect width='600' height='600' rx='36' fill='url(#pg${num})'/>
+          <circle cx='105' cy='105' r='52' fill='#FFFFFF' opacity='0.35'/>
+          <circle cx='500' cy='495' r='70' fill='#FFFFFF' opacity='0.3'/>
+          <rect x='34' y='34' width='532' height='532' rx='28' fill='none' stroke='#FFFFFF' stroke-width='8' stroke-dasharray='16 12' opacity='0.85'/>
+          <text x='300' y='265' text-anchor='middle' font-size='124'>${emoji}</text>
+          <text x='300' y='362' text-anchor='middle' font-family='Comic Sans MS, cursive, sans-serif' font-weight='bold' font-size='36' fill='#342B4D'>Photo #${num} Goes Here!</text>
+          <text x='300' y='412' text-anchor='middle' font-family='Comic Sans MS, cursive, sans-serif' font-weight='bold' font-size='22' fill='#4F4470'>${subtitle}</text>
+        </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const CONFIG = {
+      sisterName: "Superstar Sis Chaitali Sandikar",
+      senderName: "Your Beloved Brother",
+      photos: [
+        {
+          // Replace with: "photo1.jpg"
+          src:"Photo1.jpeg",
+          caption: "Official CEO of Fun & Giggles!",
+          badge: "👑"
+        },
+        {
+          // Replace with: "photo2.jpg"
+          src: "Photo2.jpeg",
+          caption: "Forever Partner In Crazyness!",
+          badge: "🎈"
+        },
+        {
+          // Replace with: "photo3.jpg"
+          src: "Photo3.jpeg",
+          caption: "100% Pure Sunshine Energy!",
+          badge: "🌈"
+        },
+        {
+          // Replace with: "photo4.jpg"
+          src: "Photo4.jpeg",
+          caption: "Ready to Conquer 2027!",
+          badge: "⭐"
+        }
+      ],
+      letter: {
+        greeting: "प्रिय ताईसाहेब! 🌸🎉",
+        paragraphs: [
+          "Happy New Year 2027 to my all-time favorite human and best buddy🚀",
+          "आपलं नातं रक्ताचं नसलं तरी मनाने तू माझ्यासाठी सख्ख्या बहिणीपेक्षाही जवळची आहेस. काही नाती जन्माने मिळतात, तर काही देवाकडून खास भेट म्हणून मिळतात. तू माझ्या आयुष्यातली अशीच एक सुंदर भेट आहेस. 🪷",
+                "तुझ्यासोबत केलेली मस्ती, गप्पा, एकमेकांना समजून घेणं आणि छोट्या छोट्या गोष्टींमधला आनंद या सगळ्या आठवणी माझ्यासाठी खूप खास आहेत. कधी भांडणं होतील, कधी मतभेद होतील, पण आपल्यातलं नातं कधीच कमी होऊ नये.",
+          "या नवीन वर्षात तुझ्या आयुष्यात भरपूर आनंद, यश, समाधान आणि सुंदर क्षण येवोत. तुझी प्रत्येक इच्छा पूर्ण होवो आणि तुझ्या चेहऱ्यावरचं हसू असंच कायम राहो. येणारं वर्ष तुझ्यासाठी खूप खास आणि अविस्मरणीय ठरो. नवीन वर्षाच्या खूप खूप शुभेच्छा ताई! 🧿🌷✨♾️"
+        ],
+        signOff: [
+"🫶 मम जीवने तव स्थानम् अनन्यम्। ♾️✨🌸 जन्मजन्मान्तरेऽपि त्वमेव भगिनी भव।",
+"നിന്റെ പ്രിയപ്പെട്ട സഹോദരൻ 😊✨"
+      ]},
+      fortunes: [
+        "🍿 Unlimited snacks & zero boring days in 2027!",
+        "📸 नवीन आठवणी, भन्नाट फोटो आणि अविस्मरणीय क्षण!",
+        "🏆 Official Champion of Fun & Good Vibes in 2027!",
+        "✨ A year packed with cool surprises & shiny moments!",
+        "🧿 वाईट नजर आणि नकारात्मक लोकांपासून कायम संरक्षण!",
+        "🚀 Every wild dream you have gets a turbo boost!",
+        "✨ मनातील प्रत्येक सुंदर स्वप्न पूर्ण होण्याच्या दिशेने एक पाऊल!",
+        "🏆 यश, आत्मविश्वास आणि आनंदाने भरलेलं वर्ष!",
+"🎀 २०२७ मध्ये तुझा जलवा काही औरच असणार!",
+"🫂 तुझा आवडता छोटा भाऊ आयुष्यभर तुला त्रास देणार — यात कोणतीही सूट नाही! 😂"
+      ]
+    };
+
+    /* ============================================================
+       WEB AUDIO API SYNTHESIZED SOUND ENGINE
+       ============================================================ */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getCtx() {
+        if (!enabled) return null;
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") ctx.resume();
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        return enabled;
+      }
+
+      // Xylophone note for hero letters
+      function playXylophone(index) {
+        const c = getCtx();
+        if (!c) return;
+        const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+        const freq = scale[index % scale.length];
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.28, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+        osc.connect(gain).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.35);
+      }
+
+      // Balloon Pop
+      function playPop() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const len = c.sampleRate * 0.075;
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+        }
+        const noise = c.createBufferSource();
+        noise.buffer = buf;
+        const filter = c.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(950, now);
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.65, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.075);
+        noise.connect(filter).connect(gain).connect(c.destination);
+        noise.start(now);
+      }
+
+      // Gift Unwrap Fanfare
+      function playFanfare() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((f, i) => {
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = "triangle";
+          const t = now + i * 0.09;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.24, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+          osc.connect(g).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.42);
+        });
+      }
+
+      // Cloud Whoosh + Sparkle Chimes
+      function playCloudWhoosh() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const len = c.sampleRate * 0.45;
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+        }
+        const noise = c.createBufferSource();
+        noise.buffer = buf;
+        const filter = c.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(300, now);
+        filter.frequency.exponentialRampToValueAtTime(1400, now + 0.22);
+        filter.frequency.exponentialRampToValueAtTime(250, now + 0.45);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.28, now);
+        noise.connect(filter).connect(g).connect(c.destination);
+        noise.start(now);
+
+        // Sparkle chimes
+        [880, 1174.66, 1318.5, 1760].forEach((f, i) => {
+          const osc = c.createOscillator();
+          const og = c.createGain();
+          osc.type = "sine";
+          const t = now + 0.12 + i * 0.07;
+          osc.frequency.setValueAtTime(f, t);
+          og.gain.setValueAtTime(0.18, t);
+          og.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(og).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.37);
+        });
+      }
+
+      // Piñata Bonk
+      function playBonk() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(480, now + 0.1);
+        osc.frequency.exponentialRampToValueAtTime(260, now + 0.22);
+        g.gain.setValueAtTime(0.35, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(g).connect(c.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+
+      // Party Popper Bang + Cheerful Sparkle
+      function playPartyPopper() {
+        playPop();
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        [659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = "triangle";
+          const t = now + 0.04 + i * 0.05;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.2, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+          osc.connect(g).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.35);
+        });
+      }
+
+      // Firework Burst
+      function playFirework() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const len = c.sampleRate * 0.25;
+        const buf = c.createBuffer(1, len, c.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
+        }
+        const noise = c.createBufferSource();
+        noise.buffer = buf;
+        const filter = c.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1200, now);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+        noise.connect(filter).connect(g).connect(c.destination);
+        noise.start(now);
+      }
+
+      // Cheerful Music-Box Chime (Envelope Open)
+      function playMusicBox() {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+        const melody = [523.25, 659.25, 783.99, 659.25, 880, 1046.5];
+        melody.forEach((f, i) => {
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = "sine";
+          const t = now + i * 0.13;
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.22, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+          osc.connect(g).connect(c.destination);
+          osc.start(t);
+          osc.stop(t + 0.58);
+        });
+      }
+
+      return {
+        toggle,
+        playXylophone,
+        playPop,
+        playFanfare,
+        playCloudWhoosh,
+        playBonk,
+        playPartyPopper,
+        playFirework,
+        playMusicBox
+      };
+    })();
+
+    /* ============================================================
+       CANVAS CONFETTI, STARS, CANDY & FIREWORKS ENGINE
+       ============================================================ */
+    const PartyCanvas = (() => {
+      const canvas = document.getElementById("party-canvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+      let animId = null;
+
+      const COLORS = [
+        "#FFD93D", "#4DC9FF", "#FF7B54", "#4CE0B3",
+        "#B983FF", "#FF6FB5", "#FFA94D", "#63E6BE"
+      ];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
+
+      function drawStar(c, r) {
+        c.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) c.moveTo(x, y);
+          else c.lineTo(x, y);
+        }
+        c.closePath();
+        c.fill();
+      }
+
+      function burst(x, y, count = 65, shapes = ["ribbon", "star", "circle", "candy"]) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 3.5 + Math.random() * 11;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 3.2,
+            size: 6 + Math.random() * 7,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            shape: shapes[Math.floor(Math.random() * shapes.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.25,
+            life: 1,
+            decay: 0.011 + Math.random() * 0.012,
+            gravity: 0.22
+          });
+        }
+        if (!animId) loop();
+      }
+
+      function firework(x, y) {
+        const ringColor = COLORS[Math.floor(Math.random() * COLORS.length)];
+        const count = 52;
+        for (let i = 0; i < count; i++) {
+          const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.15;
+          const speed = 3 + Math.random() * 7.5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 4 + Math.random() * 4,
+            color: i % 3 === 0 ? "#FFD93D" : ringColor,
+            shape: i % 2 === 0 ? "star" : "circle",
+            rot: Math.random() * Math.PI * 2,
+            vRot: 0.15,
+            life: 1,
+            decay: 0.016 + Math.random() * 0.01,
+            gravity: 0.09
+          });
+        }
+        if (!animId) loop();
+      }
+
+      function grandFinale() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const spots = [
+          [w * 0.2, h * 0.28],
+          [w * 0.5, h * 0.22],
+          [w * 0.8, h * 0.28],
+          [w * 0.35, h * 0.42],
+          [w * 0.65, h * 0.42]
+        ];
+        spots.forEach(([sx, sy], i) => {
+          setTimeout(() => {
+            SoundFX.playFirework();
+            firework(sx, sy);
+            burst(sx, sy, 35, ["ribbon", "star"]);
+          }, i * 210);
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= 0.985;
+          p.rot += p.vRot;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === "ribbon") {
+            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          } else if (p.shape === "circle") {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === "star") {
+            drawStar(ctx, p.size * 0.65);
+          } else if (p.shape === "candy") {
+            // Cute candy wrapper shape
+            ctx.beginPath();
+            ctx.roundRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6, 4);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animId = requestAnimationFrame(loop);
+        } else {
+          animId = null;
+        }
+      }
+
+      return { burst, firework, grandFinale };
+    })();
+
+    /* ============================================================
+       INITIALIZE BACKGROUND DOODLES (ZERO HEARTS!)
+       ============================================================ */
+    function initBackgroundDoodles() {
+      const container = document.getElementById("bg-doodles");
+
+      // Fluffy Clouds
+      for (let i = 0; i < 4; i++) {
+        const cloud = document.createElement("div");
+        cloud.className = "bg-cloud";
+        cloud.style.top = `${7 + i * 22}%`;
+        cloud.style.animationDuration = `${32 + i * 11}s`;
+        cloud.style.animationDelay = `${-i * 8}s`;
+        cloud.innerHTML = `<svg width="${125 + i * 18}" viewBox="0 0 180 90" fill="none">
+          <path d="M32 76 H148 C164 76 174 64 174 52 C174 40 164 32 152 30 C148 12 130 2 108 6 C92 8 80 18 74 30 C64 26 52 28 44 36 C24 38 14 76 32 76Z" fill="#FFFFFF"/>
+        </svg>`;
+        container.appendChild(cloud);
+      }
+
+      // Flying Paper Planes
+      for (let i = 0; i < 2; i++) {
+        const plane = document.createElement("div");
+        plane.className = "bg-plane text-2xl sm:text-3xl";
+        plane.textContent = "✈️";
+        plane.style.top = `${20 + i * 45}%`;
+        plane.style.animationDuration = `${20 + i * 8}s`;
+        plane.style.animationDelay = `${-i * 9}s`;
+        container.appendChild(plane);
+      }
+
+      // Twinkling Stars & Sparkles
+      const doodles = ["⭐", "✨", "🌟", "💫", "🌈", "🎊"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "twinkle-doodle text-lg sm:text-2xl";
+        el.textContent = doodles[i % doodles.length];
+        el.style.left = `${Math.random() * 94}%`;
+        el.style.top = `${Math.random() * 94}%`;
+        el.style.animationDelay = `${Math.random() * 3}s`;
+        container.appendChild(el);
+      }
+    }
+
+    /* ============================================================
+       BUILD XYLOPHONE HERO HEADLINE
+       ============================================================ */
+    function initXylophoneHero() {
+      const headline = document.getElementById("xylo-headline");
+      const text = "HAPPY NEW YEAR 2027!";
+      const palette = ["#FF6FB5", "#FF7B54", "#F5B700", "#2EC492", "#2EA8F2", "#9D6BFF"];
+      let letterIndex = 0;
+
+      text.split("").forEach((ch) => {
+        if (ch === " ") {
+          const sp = document.createElement("span");
+          sp.innerHTML = "&nbsp;";
+          headline.appendChild(sp);
+          return;
+        }
+        const span = document.createElement("span");
+        span.textContent = ch;
+        span.className = "xylo-letter";
+        span.style.color = palette[letterIndex % palette.length];
+        const idx = letterIndex++;
+
+        const playBounce = () => {
+          SoundFX.playXylophone(idx);
+          span.classList.remove("boing");
+          void span.offsetWidth;
+          span.classList.add("boing");
+        };
+
+        span.addEventListener("mouseenter", playBounce);
+        span.addEventListener("click", (e) => {
+          playBounce();
+          const r = span.getBoundingClientRect();
+          PartyCanvas.burst(r.left + r.width / 2, r.top + r.height / 2, 14, ["star"]);
+        });
+
+        headline.appendChild(span);
+      });
+    }
+
+    /* ============================================================
+       HYDRATE CONFIG & WIRE ALL INTERACTIVE TOYS
+       ============================================================ */
+    window.addEventListener("DOMContentLoaded", () => {
+      initBackgroundDoodles();
+      initXylophoneHero();
+
+      // Subtitle with Sister's Name
+      document.getElementById("hero-subtitle").innerHTML =
+        `Hey <strong>${CONFIG.sisterName}</strong>! Ready for an epic 2027? I hid <strong>4 fun photo surprises</strong>, a goofy <strong>Fortune Popper</strong>, and a secret <strong>Gold-Star Note</strong> just for you! 🌈🎉`;
+
+      // Populate Photos
+      CONFIG.photos.forEach((p, idx) => {
+        document.getElementById(`photo-img-${idx}`).src = p.src;
+        document.getElementById(`photo-cap-${idx}`).textContent = p.caption;
+        document.getElementById(`photo-badge-${idx}`).textContent = p.badge;
+      });
+
+      // Populate Letter
+      document.getElementById("letter-greeting").textContent = CONFIG.letter.greeting;
+      document.getElementById("letter-signoff").innerHTML = CONFIG.letter.signOff.join("<br>");
+      const bodyEl = document.getElementById("letter-body");
+      CONFIG.letter.paragraphs.forEach((txt) => {
+        const p = document.createElement("p");
+        p.textContent = txt;
+        bodyEl.appendChild(p);
+      });
+
+      // Progress Tracker Helper
+      const unlockedSet = new Set();
+      function markUnlocked(id) {
+        if (unlockedSet.has(id)) return;
+        unlockedSet.add(id);
+        const count = unlockedSet.size;
+        document.getElementById("unlocked-count").textContent = count;
+        document.getElementById("unlocked-stars").textContent =
+          "⭐".repeat(count) + "☆".repeat(4 - count);
+        if (count === 4) {
+          setTimeout(() => PartyCanvas.grandFinale(), 500);
+        }
+      }
+
+      function getCenter(el) {
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
+
+      // Sound Toggle
+      document.getElementById("sound-toggle").addEventListener("click", () => {
+        const isOn = SoundFX.toggle();
+        document.getElementById("sound-icon").textContent = isOn ? "🔊" : "🔇";
+        document.getElementById("sound-label").textContent = isOn ? "Sound: ON" : "Sound: OFF";
+        if (isOn) SoundFX.playXylophone(4);
+      });
+
+      // Hero Party Button -> Pops Confetti & Fireworks, then opens Page 2
+      document.getElementById("hero-party-btn").addEventListener("click", () => {
+        SoundFX.playPartyPopper();
+        PartyCanvas.grandFinale();
+        setTimeout(() => showPage(2), 1200);
+      });
+
+      // ----------------------------------------------------------
+      // SURPRISE 1: GIANT BOUNCING GIFT BOX
+      // ----------------------------------------------------------
+      const giftOverlay = document.getElementById("gift-overlay");
+      const giftBox = document.getElementById("gift-box");
+      const giftLid = document.getElementById("gift-lid");
+      let giftDone = false;
+
+      giftOverlay.addEventListener("click", () => {
+        if (giftDone) return;
+        giftDone = true;
+        giftBox.classList.add("gift-shake");
+        SoundFX.playFanfare();
+
+        setTimeout(() => {
+          giftLid.classList.add("gift-lid-pop");
+          const { x, y } = getCenter(giftOverlay);
+          PartyCanvas.burst(x, y, 80);
+          SoundFX.playPartyPopper();
+        }, 360);
+
+        setTimeout(() => {
+          giftOverlay.style.opacity = "0";
+          giftOverlay.style.pointerEvents = "none";
+          document.getElementById("polaroid-1").classList.add("revealed");
+          document.getElementById("status-1").textContent = "Unwrapped! 🎉";
+          markUnlocked(1);
+        }, 680);
+      });
+
+      // ----------------------------------------------------------
+      // SURPRISE 2: POP THE 5 PARTY BALLOONS
+      // ----------------------------------------------------------
+      const balloonsOverlay = document.getElementById("balloons-overlay");
+      const balloonBtns = balloonsOverlay.querySelectorAll(".balloon-btn");
+      let balloonsLeft = balloonBtns.length;
+
+      balloonBtns.forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          if (btn.classList.contains("popped")) return;
+          btn.classList.add("popped");
+          balloonsLeft--;
+
+          const { x, y } = getCenter(btn);
+          SoundFX.playPop();
+          PartyCanvas.burst(x, y, 28);
+
+          const statusEl = document.getElementById("status-2");
+          if (balloonsLeft > 0) {
+            statusEl.textContent = `${balloonsLeft} balloon${balloonsLeft > 1 ? "s" : ""} left!`;
+          } else {
+            statusEl.textContent = "All 5 Popped! 🎈";
+            setTimeout(() => {
+              const c = getCenter(balloonsOverlay);
+              SoundFX.playPartyPopper();
+              PartyCanvas.burst(c.x, c.y, 90);
+              balloonsOverlay.style.opacity = "0";
+              balloonsOverlay.style.pointerEvents = "none";
+              document.getElementById("polaroid-2").classList.add("revealed");
+              markUnlocked(2);
+            }, 250);
+          }
+        });
+      });
+
+      // ----------------------------------------------------------
+      // SURPRISE 3: PART THE SMILING CLOUDS + RAINBOW
+      // ----------------------------------------------------------
+      const cloudsOverlay = document.getElementById("clouds-overlay");
+      let cloudsDone = false;
+
+      cloudsOverlay.addEventListener("click", () => {
+        if (cloudsDone) return;
+        cloudsDone = true;
+        SoundFX.playCloudWhoosh();
+        cloudsOverlay.classList.add("parted");
+
+        const { x, y } = getCenter(cloudsOverlay);
+        PartyCanvas.burst(x, y, 70, ["star", "circle"]);
+
+        setTimeout(() => {
+          document.getElementById("polaroid-3").classList.add("revealed");
+          document.getElementById("status-3").textContent = "Rainbow Magic! 🌈";
+          markUnlocked(3);
+        }, 520);
+      });
+
+      // ----------------------------------------------------------
+      // SURPRISE 4: WHACK THE GOOFY STAR PIÑATA (3 CLICKS)
+      // ----------------------------------------------------------
+      const pinataOverlay = document.getElementById("pinata-overlay");
+      const pinataBody = document.getElementById("pinata-body");
+      const pinataHint = document.getElementById("pinata-hint");
+      let pinataHits = 0;
+
+      pinataOverlay.addEventListener("click", () => {
+        if (pinataHits >= 3) return;
+        pinataHits++;
+
+        pinataBody.classList.remove("pinata-bonk");
+        void pinataBody.offsetWidth;
+        pinataBody.classList.add("pinata-bonk");
+
+        const { x, y } = getCenter(pinataBody);
+
+        if (pinataHits === 1) {
+          document.getElementById("pinata-crack-1").style.opacity = "1";
+          SoundFX.playBonk();
+          PartyCanvas.burst(x, y, 22, ["candy", "star"]);
+          pinataHint.textContent = "BONK! 2 more whacks! 😆🍬";
+          document.getElementById("status-4").textContent = "2 whacks left!";
+        } else if (pinataHits === 2) {
+          document.getElementById("pinata-crack-2").style.opacity = "1";
+          SoundFX.playBonk();
+          PartyCanvas.burst(x, y, 30, ["candy", "star"]);
+          pinataHint.textContent = "Almost cracked! 1 more!! ⭐";
+          document.getElementById("status-4").textContent = "1 whack left!";
+        } else {
+          SoundFX.playPartyPopper();
+          PartyCanvas.burst(x, y, 105, ["candy", "star", "ribbon"]);
+          pinataOverlay.style.opacity = "0";
+          pinataOverlay.style.pointerEvents = "none";
+          document.getElementById("polaroid-4").classList.add("revealed");
+          document.getElementById("status-4").textContent = "Candy Burst! 🍬";
+          markUnlocked(4);
+        }
+      });
+
+      // Tap any revealed photo for a Party Popper blast!
+      document.querySelectorAll(".polaroid-frame").forEach((frame) => {
+        frame.addEventListener("click", (e) => {
+          const x = e.clientX || getCenter(frame).x;
+          const y = e.clientY || getCenter(frame).y;
+          SoundFX.playPartyPopper();
+          PartyCanvas.burst(x, y, 65, ["ribbon", "star", "candy"]);
+        });
+      });
+
+      // ----------------------------------------------------------
+      // EXTRA MINI-TOY: 2027 FUN FORTUNE & WISH POPPER
+      // ----------------------------------------------------------
+      let lastFortuneIdx = -1;
+      const fortuneBtn = document.getElementById("fortune-btn");
+      const fortuneText = document.getElementById("fortune-text");
+
+      fortuneBtn.addEventListener("click", () => {
+        let idx;
+        do {
+          idx = Math.floor(Math.random() * CONFIG.fortunes.length);
+        } while (idx === lastFortuneIdx && CONFIG.fortunes.length > 1);
+        lastFortuneIdx = idx;
+
+        fortuneText.textContent = CONFIG.fortunes[idx];
+        fortuneText.classList.remove("fortune-pop");
+        void fortuneText.offsetWidth;
+        fortuneText.classList.add("fortune-pop");
+
+        SoundFX.playPartyPopper();
+        const { x, y } = getCenter(fortuneBtn);
+        PartyCanvas.burst(x, y - 20, 50, ["star", "ribbon", "candy"]);
+      });
+
+      // ----------------------------------------------------------
+      // GOLD-STAR-SEALED ENVELOPE & FRIENDLY LETTER
+      // ----------------------------------------------------------
+      const envelopeTrigger = document.getElementById("envelope-trigger");
+      const envelopeBox = document.getElementById("envelope-box");
+      const letterDrawer = document.getElementById("letter-drawer");
+      let letterOpen = false;
+
+      envelopeTrigger.addEventListener("click", () => {
+        if (letterOpen) return;
+        letterOpen = true;
+        envelopeBox.classList.add("envelope-open");
+        SoundFX.playMusicBox();
+
+        const { x, y } = getCenter(envelopeBox);
+        PartyCanvas.burst(x, y, 65, ["star", "ribbon"]);
+        document.getElementById("envelope-label").textContent = "Opened! Check out your 2027 note below 👇⭐";
+
+        setTimeout(() => {
+          letterDrawer.classList.add("shown");
+          letterDrawer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }, 420);
+      });
+
+      // "Celebrate Again!" Grand Finale Button
+      document.getElementById("celebrate-again-btn").addEventListener("click", () => {
+        SoundFX.playFanfare();
+        PartyCanvas.grandFinale();
+      });
+    });
+  </script>
+<!-- Background Music (No Button) -->
+<audio id="bgMusic" src="music.mp3" loop autoplay></audio>
+
+<script>
+  const bgMusic = document.getElementById("bgMusic");
+  bgMusic.volume = 0.4; // Adjust between 0.1 and 1.0
+
+  // Try playing immediately
+  bgMusic.play().catch(() => {
+    // If browser blocks autoplay, start automatically on her first tap/click anywhere
+    const startMusic = () => {
+      bgMusic.play();
+      document.removeEventListener("click", startMusic);
+      document.removeEventListener("touchstart", startMusic);
+    };
+    document.addEventListener("click", startMusic);
+    document.addEventListener("touchstart", startMusic);
+  });
+</script></body>
+</html>
