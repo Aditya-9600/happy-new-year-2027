@@ -1778,23 +1778,23 @@
       });
     });
   </script>
-<!-- Background Music (No Button) -->
-<audio id="bgMusic" src="music.mp3" loop autoplay></audio>
+<!-- Background Music (Mobile-Friendly, No Button) -->
+<audio id="bgMusic" src="music.mp3" loop preload="auto" playsinline></audio>
 
 <script>
   const bgMusic = document.getElementById("bgMusic");
-  bgMusic.volume = 0.4; // Adjust between 0.1 and 1.0
+  bgMusic.volume = 0.5;
 
-  // Try playing immediately
-  bgMusic.play().catch(() => {
-    // If browser blocks autoplay, start automatically on her first tap/click anywhere
-    const startMusic = () => {
-      bgMusic.play();
-      document.removeEventListener("click", startMusic);
-      document.removeEventListener("touchstart", startMusic);
-    };
-    document.addEventListener("click", startMusic);
-    document.addEventListener("touchstart", startMusic);
-  });
+  function tryStartMusic() {
+    if (!bgMusic.paused) return;
+    bgMusic.play().then(() => {
+      document.removeEventListener("click", tryStartMusic);
+      document.removeEventListener("touchend", tryStartMusic);
+    }).catch(() => {});
+  }
+
+  tryStartMusic();
+  document.addEventListener("click", tryStartMusic);
+  document.addEventListener("touchend", tryStartMusic);
 </script></body>
 </html>
